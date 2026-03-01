@@ -45,8 +45,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        serif: ['Cormorant Garamond', 'serif'],
-        sans: ['Open Sans', 'sans-serif'],
+        serif: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
         script: ['Dancing Script', 'cursive'],
       },
       letterSpacing: {
