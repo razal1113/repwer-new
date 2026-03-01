@@ -93,6 +93,6 @@ export const contactInfo = {
   address: 'Vaasa, Finland',
   postalCode: '',
   phone: '',
-  email: 'andreas@repwer.com',
+  email: 'andreas@repwer.fi',
   businessId: '',
 };

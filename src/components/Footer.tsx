@@ -11,14 +11,7 @@ export function Footer() {
           transition={{ duration: 0.6 }}
           className="flex flex-col items-center justify-center text-center"
         >
-          <a 
-            href="http://www.buorre.fi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-white/40 transition-opacity hover:text-white/60"
-          >
-            buorre
-          </a>
+          <div className="h-6" />
         </motion.div>
       </div>
     </footer>

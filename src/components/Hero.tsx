@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Linkedin } from 'lucide-react';
 import { heroSlides } from '@/data/content';
 
 export function Hero() {
@@ -75,16 +76,17 @@ export function Hero() {
 
       {/* Content */}
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-4">
-        {/* Name / Brand */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3, duration: 0.8 }}
-          className="mb-6 text-center"
+          className="mb-8 text-center"
         >
-          <h1 className="font-script text-5xl text-white md:text-6xl lg:text-7xl">
-            Andreas Björk
-          </h1>
+          <img
+            src="/images/repower-logo.png"
+            alt="RE PWER"
+            className="mx-auto h-24 w-auto object-contain md:h-32 lg:h-40"
+          />
         </motion.div>
 
         {/* Subheadline */}
@@ -102,7 +104,6 @@ export function Hero() {
           </p>
         </motion.div>
 
-        {/* Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -113,15 +114,16 @@ export function Hero() {
             href="#contact"
             className="inline-block border border-white px-6 py-2 text-xs font-medium uppercase tracking-nav text-white transition-all duration-300 hover:bg-white hover:text-primary"
           >
-            Schedule a Conversation
+            Get in touch
           </a>
           <a
             href="https://www.linkedin.com/in/andreasbjork/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block border border-white/50 px-6 py-2 text-xs font-medium uppercase tracking-nav text-white/80 transition-all duration-300 hover:border-white hover:text-white"
+            className="inline-flex h-[34px] w-[34px] items-center justify-center border border-white/50 text-white/80 transition-all duration-300 hover:border-white hover:text-white"
+            aria-label="Connect on LinkedIn"
           >
-            Connect on LinkedIn
+            <Linkedin className="h-4 w-4" />
           </a>
         </motion.div>
 

@@ -46,7 +46,7 @@ export function ContactSection() {
                   rel="noopener noreferrer"
                   className="inline-block border border-white/40 px-4 py-2 text-xs font-medium uppercase tracking-nav text-white/80 transition-all duration-300 hover:border-white hover:text-white"
                 >
-                  Schedule a Conversation
+                  Get in touch
                 </a>
               </div>
 
