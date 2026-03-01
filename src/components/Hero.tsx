@@ -5,30 +5,13 @@ import { heroSlides } from '@/data/content';
 
 export function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isScrolled, setIsScrolled] = useState(false);
-
   useEffect(() => {
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 50);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
     }, 5000);
 
     return () => {
       clearInterval(timer);
-      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
@@ -55,24 +38,6 @@ export function Hero() {
         />
       </motion.div>
 
-      {/* Logo - Top Left */}
-      <AnimatePresence>
-        {!isScrolled && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            transition={{ duration: 0.5 }}
-            className="absolute left-6 top-6 z-50 md:left-12 md:top-6"
-          >
-            <img
-              src="/images/repower-logo.png"
-              alt="rePWER Logo"
-              className="h-12 w-auto object-contain md:h-16"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Content */}
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-4">
