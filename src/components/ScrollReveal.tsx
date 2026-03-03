@@ -8,11 +8,11 @@ interface ScrollRevealProps {
   className?: string;
 }
 
-export function ScrollReveal({ 
-  children, 
-  delay = 0, 
+export function ScrollReveal({
+  children,
+  delay = 0,
   direction = 'up',
-  className = '' 
+  className = ''
 }: ScrollRevealProps) {
   const directions = {
     up: { y: 40, x: 0 },
@@ -23,20 +23,20 @@ export function ScrollReveal({
 
   return (
     <motion.div
-      initial={{ 
-        opacity: 0, 
-        ...directions[direction] 
+      initial={{
+        opacity: 0,
+        ...directions[direction]
       }}
-      whileInView={{ 
-        opacity: 1, 
-        y: 0, 
-        x: 0 
+      whileInView={{
+        opacity: 1,
+        y: 0,
+        x: 0
       }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ 
-        duration: 0.6, 
+      viewport={{ once: true, margin: '-5%' }}
+      transition={{
+        duration: 0.8,
         delay,
-        ease: [0.25, 0.1, 0.25, 1] 
+        ease: [0.33, 1, 0.68, 1]
       }}
       className={className}
     >

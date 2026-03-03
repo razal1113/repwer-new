@@ -12,9 +12,9 @@ export function ServicesSection() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Intro */}
         <ScrollReveal direction="up" className="mb-12 text-center">
-          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-white/70 md:text-base">
-            I support organisations where business, product, technology and operations intersect, typically during periods of change, growth or platform transformation.
-          </p>
+          <h2 className="font-serif text-3xl font-normal uppercase tracking-section text-white md:text-4xl lg:text-5xl">
+            What I do
+          </h2>
         </ScrollReveal>
 
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">

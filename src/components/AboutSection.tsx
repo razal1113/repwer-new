@@ -22,7 +22,7 @@ export function AboutSection() {
         {/* Image */}
         <ScrollReveal direction="right" delay={0.2} className="relative min-h-[400px] lg:min-h-full">
           <img
-            src="/images/andreas-about.jpg"
+            src={`${import.meta.env.BASE_URL}images/andreas-about.jpg`}
             alt="Andreas Björk, independent consultant"
             className="absolute inset-0 h-full w-full object-cover"
           />

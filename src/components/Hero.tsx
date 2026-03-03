@@ -1,40 +1,33 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Linkedin } from 'lucide-react';
-import { heroSlides } from '@/data/content';
+import { useRef } from 'react';
 
 export function Hero() {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 5000);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"]
+  });
 
-    return () => {
-      clearInterval(timer);
-    };
-  }, []);
+  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1.1, 1.2]);
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "-10%"]);
 
   return (
-    <section className="relative h-screen w-full overflow-hidden">
+    <section ref={containerRef} className="relative h-screen w-full overflow-hidden">
       {/* Background Image */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
+        style={{ opacity, scale, y }}
         className="absolute inset-0"
       >
         <img
-          src="/images/hero-setup.jpg"
+          src={`${import.meta.env.BASE_URL}images/hero-building.jpg`}
           alt=""
           className="h-full w-full object-cover"
         />
-        {/* Overlay - Gradient for more depth */}
+        {/* Overlay */}
         <div
-          className="absolute inset-0"
-          style={{
-            background: 'linear-gradient(135deg, rgba(97, 124, 133, 0.9) 0%, rgba(97, 124, 133, 0.7) 100%)'
-          }}
+          className="absolute inset-0 bg-[#617c85]/60"
         />
       </motion.div>
 
@@ -42,42 +35,34 @@ export function Hero() {
       {/* Content */}
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-4">
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-          className="mb-8 text-center"
+          initial={{ opacity: 0, y: 30, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{
+            duration: 1.2,
+            ease: [0.33, 1, 0.68, 1]
+          }}
+          className="mb-12 text-center"
         >
           <img
-            src="/images/repower-logo.png"
+            src={`${import.meta.env.BASE_URL}images/repower-logo.png`}
             alt="RE PWER"
-            className="mx-auto h-24 w-auto object-contain md:h-32 lg:h-40"
+            className="mx-auto h-32 w-auto object-contain md:h-44 lg:h-56"
           />
         </motion.div>
 
-        {/* Subheadline */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-          className="mb-8 text-center"
-        >
-          <p className="mb-1 text-xs uppercase tracking-wide text-white/90 md:text-sm">
-            Proven in fintech and payments
-          </p>
-          <p className="text-xs uppercase tracking-wide text-white/90 md:text-sm">
-            Independent consultant based in Finland
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.0, duration: 0.6 }}
-          className="mb-16 flex flex-col items-center gap-3 sm:flex-row"
+          transition={{
+            delay: 0.8,
+            duration: 1.0,
+            ease: [0.33, 1, 0.68, 1]
+          }}
+          className="flex flex-col items-center gap-6 sm:flex-row"
         >
           <a
             href="#contact"
-            className="inline-block border border-white px-6 py-2 text-xs font-medium uppercase tracking-nav text-white transition-all duration-300 hover:bg-white hover:text-primary"
+            className="inline-block border border-white px-10 py-3 text-sm font-medium uppercase tracking-[0.2em] text-white transition-all duration-300 hover:bg-white hover:text-primary"
           >
             Get in touch
           </a>
@@ -85,50 +70,12 @@ export function Hero() {
             href="https://www.linkedin.com/in/andreasbjork/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-[34px] w-[34px] items-center justify-center border border-white/50 text-white/80 transition-all duration-300 hover:border-white hover:text-white"
-            aria-label="Connect on LinkedIn"
+            className="inline-flex items-center gap-2 border border-white/50 px-8 py-3 text-sm font-medium uppercase tracking-[0.2em] text-white transition-all duration-300 hover:border-white hover:bg-white/10"
           >
-            <Linkedin className="h-4 w-4" />
+            <Linkedin className="h-5 w-5" />
+            LinkedIn
           </a>
         </motion.div>
-
-        {/* Slider */}
-        <div className="absolute bottom-20 left-0 right-0 px-4 md:bottom-28">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentSlide}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-              className="mx-auto max-w-2xl text-center"
-            >
-              {heroSlides[currentSlide].lines.map((line, index) => (
-                <p
-                  key={index}
-                  className="font-serif text-xl font-light uppercase tracking-hero text-white md:text-2xl lg:text-3xl"
-                >
-                  {line}
-                </p>
-              ))}
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Slide Indicators */}
-          <div className="mt-6 flex justify-center gap-2">
-            {heroSlides.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentSlide(index)}
-                className={`h-1 transition-all duration-300 ${index === currentSlide
-                  ? 'w-6 bg-white'
-                  : 'w-1 bg-white/40 hover:bg-white/60'
-                  }`}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
